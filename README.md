@@ -18,3 +18,6 @@ next, react, react-dom, better-auth, mongodb, framer-motion, lucide-react, recha
 
 ## Run
 Copy `.env.example` to `.env.local`, fill it, then `npm install && npm run dev`.
+
+## Deployment
+Configured for Vercel and connected to backend API.
