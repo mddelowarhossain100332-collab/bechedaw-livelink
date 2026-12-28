@@ -1,25 +1,20 @@
-import { betterAuth } from "better-auth";
-import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { MongoClient } from "mongodb";
+import { auth } from "@/lib/auth";
+import { toNextJsHandler } from "better-auth/next-js";
 
-const mongoUri = process.env.MONGODB_URI || process.env.DATABASE_URL || "";
-const client = mongoUri ? new MongoClient(mongoUri) : null;
-const db = client ? client.db() : undefined;
+const handler = toNextJsHandler(auth);
 
-const baseURL =
-  process.env.BETTER_AUTH_URL ||
-  process.env.NEXT_PUBLIC_APP_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+export const GET = handler.GET;
+export const POST = handler.POST;
+export const PUT = handler.POST;
+export const PATCH = handler.POST;
+export const DELETE = handler.POST;
 
-export const auth = betterAuth({
-  baseURL,
-  secret: process.env.BETTER_AUTH_SECRET || "dev-secret-change-in-production",
-  ...(db
-    ? {
-        database: mongodbAdapter(db),
-      }
-    : {}),
-  emailAndPassword: {
-    enabled: true,
-  },
-});
+export async function OPTIONS() {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    },
+  });
+}
